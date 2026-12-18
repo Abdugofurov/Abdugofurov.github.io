@@ -37,7 +37,7 @@ addEventListener("mousemove", e => {
 });
 
 // ---------- yozilayotgan matn ----------
-const roles = ["Telegram bot dasturchisi", "Frontend developer", "Photoshop dizayner", "Mobilograf", "AI integratsiya muhandisi", "Backend & DevOps"];
+const roles = ["Telegram bot dasturchisi", "Frontend developer", "Photoshop dizayner", "Mobilograf", "Word & Excel ustasi", "AI integratsiya muhandisi", "Backend & DevOps"];
 const typed = document.getElementById("typed");
 let ri = 0, ci = 0, del = false;
 (function type() {
@@ -83,7 +83,7 @@ runTerm();
 
 // ---------- texnologiyalar lentasi ----------
 const tech = ["Python", "aiogram", "HTML5", "CSS3", "JavaScript", "Photoshop", "Mobilografiya", "Docker", "Linux", "ffmpeg",
-  "Gemini AI", "Three.js", "Responsive UI", "SQLite", "Node.js", "Git", "Video montaj", "UI/UX"];
+  "Gemini AI", "Three.js", "Responsive UI", "SQLite", "Node.js", "Git", "Video montaj", "UI/UX", "Word", "Excel", "Buxgalteriya"];
 document.getElementById("track").innerHTML = [...tech, ...tech].map(t => `<span>${t}</span>`).join("");
 
 // ---------- paydo bo'lish, sanagichlar, progress ----------
