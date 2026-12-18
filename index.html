@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr Dev — Telegram bot & avtomatlashtirish dasturchisi</title>
+<meta name="description" content="Mr Dev — minglab foydalanuvchiga xizmat qilayotgan Telegram botlar, AI integratsiyalar va server infratuzilmasi muallifi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23050a12'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='%2338bdf8' font-family='monospace' font-weight='700'>&lt;/&gt;</text></svg>">
+</head>
+<body>
+<canvas id="net"></canvas>
+<div class="glow" id="glow"></div>
+<div class="noise"></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo"><span class="br">&lt;</span>Mr<b>Dev</b><span class="br">/&gt;</span></a>
+  <nav>
+    <a href="#about">Men haqimda</a>
+    <a href="#services">Xizmatlar</a>
+    <a href="#projects">Loyihalar</a>
+    <a href="#gallery">Galereya</a>
+    <a href="#stack">Texnologiyalar</a>
+    <a href="#process">Ish uslubi</a>
+    <a href="#contact" class="nav-cta">Bog'lanish</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menyu"><span></span><span></span></button>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="badge reveal"><span class="dot"></span> Yangi loyihalar uchun ochiqman</div>
+      <h1 class="reveal">Salom, men <span class="grad">Mr Dev</span>.<br>
+        <span class="typed-wrap"><span id="typed"></span><span class="caret">|</span></span></h1>
+      <p class="lead reveal">Kod, dizayn va kontent — bir qo'lda. Telegram botlar va server infratuzilmasini quraman,
+        zamonaviy veb-interfeyslar yasayman, Photoshop'da dizayn chizaman va telefonda professional video olaman.</p>
+      <div class="cta reveal">
+        <a href="#projects" class="btn primary magnetic">Loyihalarni ko'rish <span>→</span></a>
+        <a href="#contact" class="btn ghost magnetic">Loyiha boshlash</a>
+      </div>
+      <div class="stats reveal">
+        <div><b data-count="10">0</b><span>+ production bot</span></div>
+        <div><b data-count="24">0</b><span>/7 ishlaydi</span></div>
+        <div><b data-count="4">0</b><span> yo'nalishda mutaxassis</span></div>
+      </div>
+    </div>
+
+    <div class="terminal reveal tilt">
+      <div class="term-bar"><i></i><i></i><i></i><span>mrdev@prod: ~</span></div>
+      <pre id="term"></pre>
+    </div>
+  </section>
+
+  <div class="marquee"><div class="track" id="track"></div></div>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="sec-head reveal"><span class="kicker">01 — Men haqimda</span>
+      <h2>Kod yozaman, lekin asosiysi — <span class="grad">natija</span>.</h2></div>
+    <div class="about-grid">
+      <div class="about-card glass reveal tilt">
+        <p>Men real foydalanuvchilar har kuni ishlatadigan tizimlar quraman. Mening botlarim video yuklaydi,
+          kinoni bitta kadrdan topadi, poyezd va avia chiptalarni kuzatadi, to'lov qabul qiladi va
+          admin'ga hisobot beradi.</p>
+        <p>Har bir loyihani <b>arxitekturadan deploy'gacha</b> o'zim olib boraman: kod, ma'lumotlar bazasi,
+          Docker, Linux server, monitoring, zaxira nusxalar va xatoliklar bo'yicha avtomatik ogohlantirishlar.</p>
+        <p>Dasturchi bo'lishdan tashqari men <b>frontend developer</b>, <b>Photoshop dizayner</b> va
+          <b>mobilografman</b> — shuning uchun mahsulotning ko'rinishi, reklamasi va kontentini ham o'zim yarataman.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar glass reveal"><div class="ic">⚡</div><h3>Tezlik</h3><p>Keshlash, navbatlar va asinxron kod — javob soniyalarda.</p></div>
+        <div class="pillar glass reveal"><div class="ic">🛡️</div><h3>Ishonchlilik</h3><p>Avto-qayta ishga tushish, zaxira yo'llar, log va alert tizimi.</p></div>
+        <div class="pillar glass reveal"><div class="ic">🤖</div><h3>AI</h3><p>Rasm tahlili, matn va qidiruvda zamonaviy AI modellari.</p></div>
+        <div class="pillar glass reveal"><div class="ic">💳</div><h3>Monetizatsiya</h3><p>Pro obuna, karta to'lovlari, referal tizim.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <div class="sec-head reveal"><span class="kicker">02 — Xizmatlar</span>
+      <h2>To'rt yo'nalish — <span class="grad">bitta mutaxassis</span></h2></div>
+    <div class="services">
+      <div class="svc glass reveal tilt">
+        <div class="svc-ic">🤖</div><h3>Telegram botlar & Backend</h3>
+        <p>Yuklovchi, AI, to'lov va kuzatuv botlari, API integratsiyalar, server va DevOps.</p>
+        <div class="chips"><span>Python</span><span>aiogram</span><span>Docker</span><span>Linux</span></div>
+      </div>
+      <div class="svc glass reveal tilt">
+        <div class="svc-ic">💻</div><h3>Frontend development</h3>
+        <p>Tez, moslashuvchan va animatsiyali saytlar: landing, portfolio, dashboard va veb-ilovalar.</p>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Three.js</span></div>
+      </div>
+      <div class="svc glass reveal tilt">
+        <div class="svc-ic">🎨</div><h3>Photoshop dizayn</h3>
+        <p>Logotip, banner, post, reklama va UI maketlar — brendni esda qoladigan qiladi.</p>
+        <div class="chips"><span>Photoshop</span><span>Retush</span><span>SMM dizayn</span><span>UI</span></div>
+      </div>
+      <div class="svc glass reveal tilt">
+        <div class="svc-ic">📱</div><h3>Mobilografiya</h3>
+        <p>Telefonda professional suratga olish va montaj: reels, reklama roliklari, mahsulot videolari.</p>
+        <div class="chips"><span>Reels</span><span>Montaj</span><span>Color grading</span><span>AI video</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="sec-head reveal"><span class="kicker">03 — Loyihalar</span>
+      <h2>Production'da ishlayotgan <span class="grad">ishlarim</span></h2></div>
+    <div class="filters reveal" id="filters">
+      <button class="on" data-f="all">Hammasi</button>
+      <button data-f="media">Media</button>
+      <button data-f="ai">AI</button>
+      <button data-f="service">Servislar</button>
+      <button data-f="edu">Ta'lim</button>
+    </div>
+    <div class="projects" id="projectGrid">
+
+      <article class="card glass reveal tilt featured" data-cat="media">
+        <div class="card-top"><span class="tag">Flagman</span><span class="live"><i></i>LIVE</span></div>
+        <h3>Pro Saver</h3>
+        <a class="handle" href="https://t.me/Pro_SaveBot" target="_blank" rel="noopener">@Pro_SaveBot</a>
+        <p>Instagram, TikTok, YouTube, Threads, Snapchat va Telegram'dan video, foto, story va musiqani bir
+          bosishda yuklaydi. Bir manba ishlamasa — avtomatik zaxira yo'lga o'tadi.</p>
+        <ul class="feat"><li>Ko'p bosqichli fallback</li><li>O'z Telegram Bot API serveri (2 GB fayllar)</li><li>Kesh va MP3 konvertatsiya</li><li>Pro obuna va to'lov</li></ul>
+        <div class="chips"><span>Python</span><span>aiogram</span><span>yt-dlp</span><span>ffmpeg</span><span>Docker</span></div>
+      </article>
+
+      <article class="card glass reveal tilt featured" data-cat="ai">
+        <div class="card-top"><span class="tag ai">AI</span><span class="live"><i></i>LIVE</span></div>
+        <h3>Izlaymiz AI — Kinotop</h3>
+        <a class="handle" href="https://t.me/Izlaymizai" target="_blank" rel="noopener">@Izlaymizai</a>
+        <p>Bitta kadr, qisqa video yoki tavsif bo'yicha kino va seriallarni topadi. AI ko'rish modeli
+          kadrni tahlil qiladi, natijalar bir nechta manba bilan tekshiriladi.</p>
+        <ul class="feat"><li>Kadrdan kino aniqlash</li><li>YouTube'dan o'zbek tilidagi versiyalar</li><li>Natijalarni keshlash</li></ul>
+        <div class="chips"><span>Python</span><span>Gemini AI</span><span>Computer Vision</span><span>SQLite</span></div>
+      </article>
+
+      <article class="card glass reveal tilt" data-cat="service">
+        <div class="card-top"><span class="tag">Servis</span><span class="live"><i></i>LIVE</span></div>
+        <h3>Chipta Top</h3>
+        <a class="handle" href="https://t.me/chiptatopuzbot" target="_blank" rel="noopener">@chiptatopuzbot</a>
+        <p>Poyezd va aviachiptalarni qidiradi, narx tushganda xabar beradi, sotuv ochilishini eslatadi.
+          O'zbek, rus va ingliz tillarida.</p>
+        <div class="chips"><span>Python</span><span>REST API</span><span>Scheduler</span><span>i18n</span></div>
+      </article>
+
+      <article class="card glass reveal tilt" data-cat="edu">
+        <div class="card-top"><span class="tag edu">Ta'lim</span><span class="live"><i></i>LIVE</span></div>
+        <h3>Ingliz tili — DTM test</h3>
+        <a class="handle" href="https://t.me/inglizdtmbot" target="_blank" rel="noopener">@inglizdtmbot</a>
+        <p>Abituriyentlar uchun ingliz tili test boti: savollar, natija va tahlil.</p>
+        <div class="chips"><span>Python</span><span>aiogram</span><span>SQLite</span></div>
+      </article>
+
+      <article class="card glass reveal tilt" data-cat="service">
+        <div class="card-top"><span class="tag">Servis</span><span class="live"><i></i>LIVE</span></div>
+        <h3>AnsWer</h3>
+        <p>Foydalanuvchi xabarlarini adminga yetkazuvchi va javoblarni qaytaruvchi qo'llab-quvvatlash boti.
+          Bir nechta botning xabar markazi.</p>
+        <div class="chips"><span>Python</span><span>Bot API</span></div>
+      </article>
+
+      <article class="card glass reveal tilt" data-cat="media">
+        <div class="card-top"><span class="tag">Media</span><span class="live"><i></i>LIVE</span></div>
+        <h3>Converter</h3>
+        <p>Fayl va media formatlarini konvertatsiya qiluvchi bot, katta fayllar uchun alohida API server bilan.</p>
+        <div class="chips"><span>Docker</span><span>ffmpeg</span><span>Bot API server</span></div>
+      </article>
+
+      <article class="card glass reveal tilt" data-cat="service">
+        <div class="card-top"><span class="tag">Servis</span><span class="live"><i></i>LIVE</span></div>
+        <h3>Eslat · Ramazon · Qayerbu</h3>
+        <p>Eslatmalar, Ramazon taqvimi va joylashuv bo'yicha yordamchi botlar oilasi.</p>
+        <div class="chips"><span>Python</span><span>Cron</span><span>Geo</span></div>
+      </article>
+
+      <article class="card glass reveal tilt" data-cat="ai">
+        <div class="card-top"><span class="tag ai">AI</span><span class="tag">Desktop</span></div>
+        <h3>MrDev Audio</h3>
+        <p>Ovoz va musiqa bilan ishlash uchun veb-studiya: vokalni ajratish, qayta ishlash va eksport.</p>
+        <div class="chips"><span>Python</span><span>Audio ML</span><span>Web UI</span></div>
+      </article>
+
+      <article class="card glass reveal tilt" data-cat="media">
+        <div class="card-top"><span class="tag">Kontent</span></div>
+        <h3>AI reklama seriallari</h3>
+        <p>Botlar uchun AI yordamida yaratilgan 3D animatsion reklama seriallari: personajlar, kadrlar,
+          montaj, xromakey va ovoz — avtomatlashtirilgan pipeline.</p>
+        <div class="chips"><span>Gemini Image</span><span>ffmpeg</span><span>Python</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section">
+    <div class="sec-head reveal"><span class="kicker">Galereya — Dizayn & Mobilografiya</span>
+      <h2>Ko'z bilan ko'ring — <span class="grad">ishlarim</span></h2></div>
+    <div class="filters reveal" id="gfilters">
+      <button class="on" data-f="all">Hammasi</button>
+      <button data-f="design">Photoshop dizayn</button>
+      <button data-f="video">Mobilografiya</button>
+    </div>
+    <div class="gallery" id="gallery-grid"></div>
+  </section>
+  <div class="lightbox" id="lightbox"><button aria-label="Yopish">✕</button><div class="lb-body"></div></div>
+
+  <!-- STACK -->
+  <section id="stack" class="section">
+    <div class="sec-head reveal"><span class="kicker">04 — Texnologiyalar</span>
+      <h2>Har kuni ishlatadigan <span class="grad">qurollarim</span></h2></div>
+    <div class="stack">
+      <div class="stack-col glass reveal">
+        <h3>Backend & Botlar</h3>
+        <div class="bar" data-v="95"><span>Python</span><i></i></div>
+        <div class="bar" data-v="92"><span>aiogram / Telegram Bot API</span><i></i></div>
+        <div class="bar" data-v="80"><span>Telethon (MTProto)</span><i></i></div>
+        <div class="bar" data-v="75"><span>Node.js</span><i></i></div>
+      </div>
+      <div class="stack-col glass reveal">
+        <h3>Infratuzilma</h3>
+        <div class="bar" data-v="90"><span>Linux / VPS / systemd</span><i></i></div>
+        <div class="bar" data-v="85"><span>Docker</span><i></i></div>
+        <div class="bar" data-v="85"><span>SQLite / PostgreSQL</span><i></i></div>
+        <div class="bar" data-v="80"><span>Proxy, tarmoq, xavfsizlik</span><i></i></div>
+      </div>
+      <div class="stack-col glass reveal">
+        <h3>Media & AI</h3>
+        <div class="bar" data-v="90"><span>ffmpeg</span><i></i></div>
+        <div class="bar" data-v="88"><span>yt-dlp / gallery-dl</span><i></i></div>
+        <div class="bar" data-v="85"><span>Gemini / LLM API</span><i></i></div>
+        <div class="bar" data-v="85"><span>Video montaj</span><i></i></div>
+      </div>
+      <div class="stack-col glass reveal">
+        <h3>Dizayn & Frontend</h3>
+        <div class="bar" data-v="90"><span>HTML / CSS / JavaScript</span><i></i></div>
+        <div class="bar" data-v="90"><span>Adobe Photoshop</span><i></i></div>
+        <div class="bar" data-v="88"><span>Mobilografiya</span><i></i></div>
+        <div class="bar" data-v="80"><span>UI/UX, animatsiya</span><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="section">
+    <div class="sec-head reveal"><span class="kicker">05 — Ish uslubi</span>
+      <h2>G'oyadan <span class="grad">ishga tushgan</span> mahsulotgacha</h2></div>
+    <div class="timeline">
+      <div class="step glass reveal"><b>01</b><h3>Tahlil</h3><p>Muammo, auditoriya va daromad modelini aniqlaymiz.</p></div>
+      <div class="step glass reveal"><b>02</b><h3>Arxitektura</h3><p>Ma'lumotlar, API'lar va zaxira yo'llarni loyihalayman.</p></div>
+      <div class="step glass reveal"><b>03</b><h3>Ishlab chiqish</h3><p>Tez iteratsiyalar, testlar va real sinov.</p></div>
+      <div class="step glass reveal"><b>04</b><h3>Deploy</h3><p>Server, Docker, monitoring va avtomatik yangilanish.</p></div>
+      <div class="step glass reveal"><b>05</b><h3>Qo'llab-quvvatlash</h3><p>Alertlar, tuzatishlar va yangi funksiyalar.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact">
+    <div class="contact-box glass reveal">
+      <span class="kicker">06 — Bog'lanish</span>
+      <h2>Keyingi botingizni <span class="grad">birga quramiz</span>?</h2>
+      <p>G'oyangizni yozing — bir kun ichida javob beraman va qanday amalga oshirishni aytaman.</p>
+      <div class="cta center">
+        <a class="btn primary magnetic" href="https://t.me/Abdugofurov01" target="_blank" rel="noopener">✈️ Telegram'da yozish</a>
+        <a class="btn ghost magnetic" href="mailto:muhammadyusufabdugofurov167@gmail.com">✉️ Email</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><span>© <span id="year"></span> Mr Dev</span></footer>
+
+<script src="gallery/list.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
